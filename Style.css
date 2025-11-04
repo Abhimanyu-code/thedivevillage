@@ -1,0 +1,534 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap');
+
+/* Body layout: leave space for nav on the right */
+/* body {
+  margin: 0;
+  font-family: 'Epunda Slab', serif;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #100e17;
+  
+} */
+
+body {
+  margin: 0;
+  font-family: 'Epunda Slab', serif;
+  background-color: #100e17;
+  color: #fff;
+  overflow-x: hidden;
+  overflow-y: auto;  /* allow vertical scroll */
+}
+
+.course-banner {
+  position: relative;
+  width: 100%;
+  height: 30vh;           /* banner height */
+  overflow: hidden;
+}
+
+.course-banner video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* crop like background-size: cover */
+}
+
+.course-banner h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);  /* true centering */
+  font-size: 4rem;       /* make it big */
+  color: #fff;
+  margin: 0;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.7); /* readable over video */
+}
+
+.course-banner .badge {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  padding: 6px 10px;
+  font-size: 12px;
+  background: #00bfff;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.course-details {
+  padding: 2rem;
+}
+
+.course-details h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: #00bfff;
+}
+
+.course-details ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.course-stays,
+.course-terms {
+  padding: 2rem;
+  border-top: 1px solid #333;
+}
+
+
+h1, h2, h3, h4, h5, h6, p {
+  font-family: 'Epunda Slab', serif;
+}
+
+.btn, nav, .navbar, .scuba-button {
+  font-family: 'Montserrat', sans-serif;
+}
+
+
+#bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 70vh;
+    padding-bottom: 74px;
+}
+
+.heroLogo {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    align-items: center;
+    z-index: 1;
+}
+.heroLogo img {
+  width: 35vw;
+  position: relative;
+  top: 2vh;
+  fill:#0056b3;
+
+}
+
+/*scuba-button */
+.scuba-button {
+  /* Basic Button Styles */
+  display: inline-block;
+  text-decoration: none;
+  padding: 12px 24px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 50px;
+  border: 2px solid #0056b3; /* Darker blue border */
+  -webkit-transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+  width: auto; 
+    min-width: 200px; 
+
+  /* Color Scheme */
+  color: #ffffff; /* White text */
+  background-color: #007bff; /* Ocean blue background */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.scuba-button:hover {
+  /* Hover Styles */
+  background-color: #0056b3; /* Darker blue on hover */
+  transform: translateY(-2px); /* Lifts the button slightly */
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+
+/* Make video full screen in background */
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  z-index: -1; /* ensures content is on top */
+  object-fit: cover; /* crops video nicely */
+}
+
+/* Content on top of video */
+.content {
+  position: relative;
+  z-index: 1;
+  color: white;
+  text-align: center;
+  padding-top: 20%;
+}
+
+
+/* Footer navbar */
+.dive-navbar {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 0.5rem;
+    z-index: 1000;
+}
+
+.dive-navbar button {
+    background: none;
+    border: none;
+    color: rgb(186, 186, 186);
+    font-size: 1.2rem;
+    font-family: 'Montserrat', sans-serif;
+    opacity: 0.7;
+    transition: transform 0.3s, opacity 0.3s;
+    cursor: pointer;
+}
+
+.dive-navbar button:hover {
+    opacity: 1;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+
+/* Mobile hamburger menu */
+.hamburger {
+  display: none; /* hidden on desktop */
+}
+
+@media (max-width: 768px) {
+  /* Show hamburger only in mobile */
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    margin: 0 auto 0.5rem auto;
+    gap: 4px;
+  }
+
+  .hamburger span {
+    height: 3px;
+    width: 28px;
+    background: white;
+    border-radius: 2px;
+  }
+
+  /* Mobile navbar hidden by default */
+  .dive-navbar {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  /* Shown when toggled */
+  .dive-navbar.active {
+    display: flex;
+  }
+}
+
+/* Footer text spacing */
+.footer p {
+    font-size: 0.9rem;
+    opacity: 0.6;
+}
+
+.courses-body {
+  background-image: url(assets/tdvw.svg);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;   /* keep aspect ratio */
+  background-attachment: fixed; /* optional, makes it stay put while scrolling */
+  background-color: #100e17;  /* your base dark bg */
+  color: #fff;
+}
+
+
+/* booking css */
+/* Booking Banner */
+.booking-banner {
+  position: relative;
+  width: 100%;
+  height: 40vh;
+  overflow: hidden;
+}
+
+.booking-banner video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+}
+
+.banner-overlay h1 {
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.banner-overlay p {
+  font-size: 1.2rem;
+}
+
+/* Booking Card */
+.booking-card {
+  background-color: #1b1b1b;
+  color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.booking-card .form-label {
+  color: #ccc;
+}
+
+.booking-card input,
+.booking-card select,
+.booking-card textarea {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  color: #fff;
+}
+
+.booking-card input:focus,
+.booking-card select:focus,
+.booking-card textarea:focus {
+  border-color: #00bfff;
+  box-shadow: 0 0 6px rgba(0,191,255,0.5);
+}
+
+
+
+
+/* footer */
+footer {
+  Position: fixed;
+  bottom: 0;
+  width: 100%;
+  text-align: center;   
+  display: block;
+  align-items: end;
+}
+
+
+.card .badge {
+  position: absolute;
+  top: 8px; 
+  left: 8px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  background-color: #00bfff;
+  border-radius: 8px;
+  line-height: 1.2;
+}
+
+.card img {
+  height: 200px;
+  object-fit: cover; /* crops image nicely like a background */
+}
+
+
+
+
+.caro1 {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: 'Montserrat';
+  color: #fff;
+  perspective: 3000px;
+}
+
+/* carousel itself is absolutely positioned inside that band */
+.carousel {
+  position: absolute;
+  top: 12vh;              /* move the whole carousel down from top; tweak this */
+  left: 50%;
+  transform: translateX(-50%) perspective(3000px) rotateX(70deg);
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  width: auto;
+  height: 100%;           /* fill the caro1 band vertically */
+  display: grid;
+  place-items: center;
+  animation: rotate var(--spin-speed, 22s) linear infinite; 
+  transition: all 1s;
+  z-index: 3;
+}
+
+.carousel:hover {
+  animation-play-state: paused; /* pause spin */
+}
+
+/* Pause rule – corrected */
+.carousel:hover,
+.carousel:hover .card,
+.carousel:hover .cardb {
+  animation-play-state: paused;
+}
+
+/* Background card (shadow layer) */
+.carousel .cardb {
+  display: grid;
+  place-items: center;
+  height: 45vh;
+  background-color: #1f1f1f;
+  position: absolute;
+  border-radius: 5px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Foreground card */
+.carousel .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  align-items: center;
+  height: 45vh;
+  background-color: #333;
+  position: absolute;
+  box-shadow: 0 0 20px rgba(0, 0, 0, .5);
+  border-radius: 5px;
+  -webkit-box-reflect: below 3px linear-gradient(transparent 75%, rgba(255, 255, 255, .125));
+  overflow: hidden;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.carousel .card .img {
+  width: 180px;
+  height: 100px;
+  border-radius: 3px;
+  margin-bottom: -10px;
+  filter: brightness(.7);
+}
+
+.carousel .card .video {
+  width: 100%;
+  max-height: 30%;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.carousel .card .videol {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 60%;
+  object-fit: cover;
+  border-radius: 3px;
+  filter: brightness(.7);
+  flex-shrink: 0;
+}
+
+.carousel .card p {
+  flex: 0;
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: -5px;
+}
+
+.carousel .card span {
+  font-size: 12px;
+  text-align: center;
+  padding: 8px;
+  color: #ffffff;
+}
+
+/* Auto rotation */
+@keyframes rotate {
+  to {
+    transform: translateX(-50%) perspective(1000px) rotateX(70deg) rotateZ(360deg);
+  }
+}
+/* Responsive scaling */
+/* @media screen and (max-width: 992px) {
+  .carousel {
+    scale: .7;
+  }
+} */
+
+/* Sliding content card (outside carousel) */
+.content-card {
+  display: none;
+  position: absolute;
+  top: 20%;
+  height: 60vh;
+  right: 8%;
+  transform: translateX(-50%);
+  padding: 20px;
+  border-radius: 12px;
+  width: 60%;
+  text-align: left;
+}
+
+.content-card.active {
+  display: block;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+
+/* Mobile fallback: horizontal swipe cards 
+@media (max-width: 768px) {
+  .carousel {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none !important;
+    animation: none !important;
+    display: flex;
+    overflow-x: auto;
+    gap: 1rem;
+    padding: 1rem;
+    scroll-snap-type: x mandatory;
+  }
+
+  .carousel .card,
+  .carousel .cardb {
+    position: relative !important;
+    transform: none !important;
+    width: 90vw !important;
+    height: 80vh !important;
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+  }
+
+  .carousel .card video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+}
+*/
